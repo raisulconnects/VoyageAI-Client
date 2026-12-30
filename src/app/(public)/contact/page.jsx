@@ -17,15 +17,15 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-4xl md:text-5xl font-extrabold text-white mb-6"
+          className="text-4xl md:text-5xl font-bold text-ink mb-6"
         >
-          Get in <span className="text-gradient">Touch</span>
+          Get in <span className="text-coral">Touch</span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-xl text-slate-400 max-w-2xl mx-auto"
+          className="text-xl text-muted max-w-2xl mx-auto"
         >
           Have questions about your itinerary or need support? Our team is here to help you navigate your journey.
         </motion.p>
@@ -39,43 +39,43 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="lg:col-span-1 space-y-6"
         >
-          <div className="glass-card p-6 flex items-start space-x-4">
-            <div className="flex-shrink-0 w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center">
-              <HiOutlineMail className="h-6 w-6 text-blue-400" />
+          <div className="card p-6 flex items-start space-x-4">
+            <div className="flex-shrink-0 w-12 h-12 bg-coral-tint rounded-full flex items-center justify-center">
+              <HiOutlineMail className="h-6 w-6 text-coral" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Email Us</h3>
-              <p className="text-slate-400 mt-1">For general inquiries and support.</p>
-              <a href="mailto:support@voyageai.com" className="text-blue-400 hover:text-blue-300 mt-2 inline-block font-medium">
+              <h3 className="text-lg font-semibold text-ink">Email Us</h3>
+              <p className="text-muted mt-1">For general inquiries and support.</p>
+              <a href="mailto:support@voyageai.com" className="text-coral hover:text-coral-deep mt-2 inline-block font-medium">
                 support@voyageai.com
               </a>
             </div>
           </div>
 
-          <div className="glass-card p-6 flex items-start space-x-4">
-            <div className="flex-shrink-0 w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center">
-              <HiOutlineChatAlt2 className="h-6 w-6 text-emerald-400" />
+          <div className="card p-6 flex items-start space-x-4">
+            <div className="flex-shrink-0 w-12 h-12 bg-lagoon-tint rounded-full flex items-center justify-center">
+              <HiOutlineChatAlt2 className="h-6 w-6 text-lagoon" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Live Chat</h3>
-              <p className="text-slate-400 mt-1">Available 24/7 for premium members.</p>
+              <h3 className="text-lg font-semibold text-ink">Live Chat</h3>
+              <p className="text-muted mt-1">Available 24/7 for premium members.</p>
               <button
                 onClick={() => toast.info("Coming soon! Live chat will be available in a future update.")}
-                className="text-emerald-400 hover:text-emerald-300 mt-2 inline-block font-medium"
+                className="text-lagoon hover:text-coral-deep mt-2 inline-block font-medium"
               >
                 Start a conversation
               </button>
             </div>
           </div>
 
-          <div className="glass-card p-6 flex items-start space-x-4">
-            <div className="flex-shrink-0 w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center">
-              <HiOutlineLocationMarker className="h-6 w-6 text-purple-400" />
+          <div className="card p-6 flex items-start space-x-4">
+            <div className="flex-shrink-0 w-12 h-12 bg-sun-tint rounded-full flex items-center justify-center">
+              <HiOutlineLocationMarker className="h-6 w-6 text-sun-deep" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Office</h3>
-              <p className="text-slate-400 mt-1">Come say hi at our headquarters.</p>
-              <p className="text-slate-300 mt-2 font-medium">
+              <h3 className="text-lg font-semibold text-ink">Office</h3>
+              <p className="text-muted mt-1">Come say hi at our headquarters.</p>
+              <p className="text-soft mt-2 font-medium">
                 123 AI Boulevard<br />
                 San Francisco, CA 94105
               </p>
@@ -90,63 +90,63 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="lg:col-span-2"
         >
-          <div className="glass-card p-8 md:p-10">
-            <h2 className="text-2xl font-bold text-white mb-6">Send us a message</h2>
+          <div className="card p-8 md:p-10">
+            <h2 className="text-2xl font-bold text-ink mb-6">Send us a message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-slate-300 mb-2">First Name</label>
+                  <label htmlFor="firstName" className="label">First Name</label>
                   <input
                     type="text"
                     id="firstName"
-                    className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="field"
                     placeholder="Jane"
                   />
                 </div>
                 <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-slate-300 mb-2">Last Name</label>
+                  <label htmlFor="lastName" className="label">Last Name</label>
                   <input
                     type="text"
                     id="lastName"
-                    className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="field"
                     placeholder="Doe"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">Email Address</label>
+                <label htmlFor="email" className="label">Email Address</label>
                 <input
                   type="email"
                   id="email"
-                  className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="field"
                   placeholder="jane@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-slate-300 mb-2">Subject</label>
+                <label htmlFor="subject" className="label">Subject</label>
                 <input
                   type="text"
                   id="subject"
-                  className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="field"
                   placeholder="How can we help?"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                <label htmlFor="message" className="label">Message</label>
                 <textarea
                   id="message"
                   rows={5}
-                  className="w-full bg-slate-900/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                  className="field resize-none"
                   placeholder="Tell us more about your inquiry..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(37,99,235,0.6)]"
+                className="btn btn-primary w-full"
               >
                 Send Message
               </button>

@@ -1,4 +1,5 @@
 import HeroSection from "@/components/sections/HeroSection";
+import ExpandingVideoSection from "@/components/sections/ExpandingVideoSection";
 import FeaturesSection from "@/components/sections/FeaturesSection";
 import PopularDestinationsSection from "@/components/sections/PopularDestinationsSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
@@ -15,9 +16,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <FeaturesSection />
+      <ExpandingVideoSection />
       <PopularDestinationsSection />
       <HowItWorksSection />
+      <FeaturesSection />
       <TestimonialsSection />
       <CTASection />
     </>

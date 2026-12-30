@@ -109,19 +109,19 @@ export default function PrivacyPage() {
         transition={{ duration: 0.5 }}
         className="text-center mb-16"
       >
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-          Privacy <span className="text-gradient">Policy</span>
+        <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4">
+          Privacy <span className="text-coral">Policy</span>
         </h1>
-        <p className="text-slate-400">Last updated: July 20, 2026</p>
+        <p className="text-muted">Last updated: July 20, 2026</p>
       </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="glass-card p-8 md:p-12 space-y-10"
+        className="card p-8 md:p-12 space-y-10"
       >
-        <p className="text-slate-300 leading-relaxed">
+        <p className="text-soft leading-relaxed">
           At VoyageAI, your privacy is fundamental to us. This Privacy Policy explains how we collect,
           use, protect, and handle your personal information when you use our AI-powered travel
           planning platform.
@@ -129,10 +129,10 @@ export default function PrivacyPage() {
 
         {sections.map((section, idx) => (
           <div key={idx}>
-            <h2 className="text-xl font-bold text-white mb-4">{section.title}</h2>
+            <h2 className="text-xl font-bold text-ink mb-4">{section.title}</h2>
             <ul className="space-y-3">
               {section.content.map((item, i) => (
-                <li key={i} className="text-slate-300 leading-relaxed pl-4 border-l border-white/10">
+                <li key={i} className="text-soft leading-relaxed pl-4 border-l border-line">
                   {item}
                 </li>
               ))}
@@ -147,12 +147,12 @@ export default function PrivacyPage() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mt-12 text-center"
       >
-        <p className="text-slate-400 mb-4">
+        <p className="text-muted mb-4">
           Have questions about your privacy?
         </p>
         <Link
           href="/contact"
-          className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(37,99,235,0.6)]"
+          className="btn btn-primary"
         >
           Contact Us
         </Link>

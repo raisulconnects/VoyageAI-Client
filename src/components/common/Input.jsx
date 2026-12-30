@@ -1,52 +1,28 @@
 import { forwardRef } from "react";
 import { HiExclamationCircle } from "react-icons/hi";
 
-const Input = forwardRef(
-  ({ label, id, error, icon: Icon, type = "text", ...props }, ref) => {
-    return (
-      <div className="w-full">
-        {label && (
-          <label htmlFor={id} className="block text-sm font-medium text-slate-300 mb-2">
-            {label}
-          </label>
-        )}
-        <div className="relative">
-          {Icon && (
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Icon className={`h-5 w-5 ${error ? "text-red-400" : "text-slate-400"}`} />
-            </div>
-          )}
-          <input
-            id={id}
-            ref={ref}
-            type={type}
-            className={`
-              block w-full rounded-xl bg-slate-900/50 text-white placeholder-slate-400 
-              transition-all duration-200 focus:outline-none focus:ring-2 
-              ${Icon ? "pl-10" : "pl-4"} pr-4 py-3
-              ${
-                error
-                  ? "border-red-500/50 focus:border-red-500 focus:ring-red-500/20 ring-1 ring-red-500/50"
-                  : "border-white/10 focus:border-blue-500 focus:ring-blue-500/20 border"
-              }
-            `}
-            {...props}
-          />
-          {error && (
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              <HiExclamationCircle className="h-5 w-5 text-red-500" />
-            </div>
-          )}
-        </div>
-        {error && (
-          <p className="mt-2 text-sm text-red-400 flex items-center">
-            {error.message}
-          </p>
-        )}
-      </div>
-    );
-  }
-);
+const Input = forwardRef(({ label, id, error, icon: Icon, type = "text", ...props }, ref) => (
+  <div className="w-full">
+    {label && <label htmlFor={id} className="label">{label}</label>}
+    <div className="relative">
+      {Icon && <Icon className={`pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 ${error ? "text-coral" : "text-lagoon"}`} />}
+      <input
+        id={id}
+        ref={ref}
+        type={type}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`field ${Icon ? "!pl-11" : ""} ${error ? "!border-coral" : ""}`}
+        {...props}
+      />
+    </div>
+    {error && (
+      <p id={`${id}-error`} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-coral-deep">
+        <HiExclamationCircle className="size-4 flex-shrink-0" /> {error.message}
+      </p>
+    )}
+  </div>
+));
 
 Input.displayName = "Input";
 

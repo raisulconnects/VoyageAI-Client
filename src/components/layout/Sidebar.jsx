@@ -2,86 +2,62 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  HiOutlineHome, 
-  HiOutlineMap, 
-  HiOutlineHeart, 
-  HiOutlinePlusCircle, 
-  HiOutlineCollection,
-  HiOutlineSparkles,
-  HiOutlineChatAlt,
-  HiOutlineUser
-} from "react-icons/hi";
 import { useAuth } from "@/context/AuthContext";
-import Image from "next/image";
+import Avatar from "@/components/common/Avatar";
+import { appNavigation } from "./navigation";
 
 export default function Sidebar() {
   const pathname = usePathname();
   const { user } = useAuth();
 
-  const navigation = [
-    { name: "Dashboard", href: "/dashboard", icon: HiOutlineHome },
-    { name: "My Trips", href: "/my-trips", icon: HiOutlineMap },
-    { name: "Saved Trips", href: "/saved-trips", icon: HiOutlineHeart },
-    { name: "Add Destination", href: "/add-destination", icon: HiOutlinePlusCircle },
-    { name: "Manage Destinations", href: "/manage-destinations", icon: HiOutlineCollection },
-    { name: "AI Planner", href: "/ai-planner", icon: HiOutlineSparkles },
-    { name: "AI Chat", href: "/ai-chat", icon: HiOutlineChatAlt },
-    { name: "Profile", href: "/profile", icon: HiOutlineUser },
-  ];
-
-  const initials = user?.name ? user.name.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) : "U";
-
   return (
-    <div className="w-64 flex-shrink-0 border-r border-white/10 bg-slate-900/50 backdrop-blur-md hidden md:flex flex-col h-[calc(100vh-80px)] sticky top-20">
-      <div className="flex-1 overflow-y-auto py-6 hide-scrollbar">
-        <nav className="px-4 space-y-2">
-          {navigation.map((item) => {
+    <>
+      <aside className="sticky top-18 hidden h-[calc(100vh-4.5rem)] w-64 flex-shrink-0 flex-col border-r border-line bg-white md:flex">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-4" aria-label="Your account">
+          {appNavigation.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all ${
-                  isActive
-                    ? "bg-blue-600/10 text-blue-400 border border-blue-500/20"
-                    : "text-slate-400 hover:bg-white/5 hover:text-white border border-transparent"
+                aria-current={isActive ? "page" : undefined}
+                className={`flex min-h-11 items-center gap-3 rounded-xl px-4 font-semibold transition-colors ${
+                  isActive ? "bg-ink text-white" : "text-soft hover:bg-mist hover:text-ink"
                 }`}
               >
-                <item.icon
-                  className={`mr-3 h-5 w-5 flex-shrink-0 ${
-                    isActive ? "text-blue-400" : "text-slate-500"
-                  }`}
-                />
+                <item.icon className={`size-5 flex-shrink-0 ${isActive ? "text-sun" : "text-lagoon"}`} />
                 {item.name}
               </Link>
             );
           })}
         </nav>
-      </div>
-      
-      {/* Bottom User Area */}
-      {user && (
-        <div className="p-4 border-t border-white/10">
-          <Link href="/profile" className="block">
-            <div className="flex items-center px-4 py-3 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors">
-              {user.avatarUrl ? (
-                <div className="relative h-8 w-8 rounded-full overflow-hidden flex-shrink-0">
-                  <Image src={user.avatarUrl} alt="Avatar" fill className="object-cover" />
-                </div>
-              ) : (
-                <div className="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                  {initials}
-                </div>
-              )}
-              <div className="ml-3 overflow-hidden">
-                <p className="text-sm font-medium text-white truncate">{user.name}</p>
-                <p className="text-xs text-slate-400 truncate">{user.plan ? `${user.plan} Plan` : user.email}</p>
-              </div>
-            </div>
+        {user && (
+          <Link href="/profile" className="m-4 flex items-center gap-3 rounded-xl bg-mist p-3 transition-colors hover:bg-lagoon-tint">
+            <Avatar user={user} />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold text-ink">{user.name}</span>
+              <span className="block truncate text-sm text-muted">{user.plan ? `${user.plan} plan` : user.email}</span>
+            </span>
           </Link>
-        </div>
-      )}
-    </div>
+        )}
+      </aside>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Quick access">
+        {appNavigation.slice(0, 4).map((item) => {
+          const isActive = pathname === item.href;
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              aria-current={isActive ? "page" : undefined}
+              className={`flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold ${isActive ? "text-coral" : "text-muted"}`}
+            >
+              <item.icon className="size-6" />
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+    </>
   );
 }

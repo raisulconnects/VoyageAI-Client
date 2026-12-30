@@ -43,15 +43,16 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = "ma
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.25 }}
-            className={`relative ${maxWidth} w-full bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col`}
+            className={`relative ${maxWidth} w-full bg-white border border-line rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col`}
           >
             {/* Header */}
             {title && (
-              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-                <h2 className="text-xl font-bold text-white truncate pr-4">{title}</h2>
+              <div className="flex items-center justify-between px-6 py-4 border-b border-line">
+                <h2 className="text-xl font-bold text-ink truncate pr-4">{title}</h2>
                 <button
                   onClick={onClose}
-                  className="flex-shrink-0 p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                  aria-label="Close"
+                  className="flex-shrink-0 p-2 text-muted hover:text-ink hover:bg-mist rounded-lg transition-colors"
                 >
                   <HiOutlineX className="h-5 w-5" />
                 </button>

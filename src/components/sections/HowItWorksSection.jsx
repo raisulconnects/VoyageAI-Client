@@ -1,104 +1,140 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
+import useMediaQuery, { PINNED_QUERY } from "@/hooks/useMediaQuery";
+import { unsplash } from "@/lib/ui";
+
+const request = [
+  ["Where", "Kyoto, Japan"],
+  ["How long", "3 days"],
+  ["Budget", "$1,200"],
+  ["Style", "Food and temples"],
+];
+
+const plan = [
+  { day: 1, title: "Arrive and wander Gion", text: "Hanamikoji walk, dinner in Pontocho", dot: "bg-coral text-white" },
+  { day: 2, title: "Shrines before the crowds", text: "Fushimi Inari at sunrise, Nishiki Market", dot: "bg-sun text-ink" },
+  { day: 3, title: "Bamboo and river", text: "Arashiyama grove, boat on the Hozu", dot: "bg-lagoon text-white" },
+];
 
 const steps = [
   {
-    number: "01",
-    title: "Describe your dream trip",
-    description:
-      "Tell us where you want to go, how long you're traveling, your budget, and your travel style. The more detail, the better.",
-    color: "text-blue-400",
-    border: "border-blue-500/30",
-    bg: "bg-blue-500/10",
+    title: "Say where and how",
+    text: "Destination, number of days, budget and travel style. Add requests like vegetarian food or no early starts.",
+    tone: "bg-coral text-white",
+    photo: "photo-1545569341-9eb8b30979d9",
+    visual: (
+      <dl className="divide-y divide-line">
+        {request.map(([label, value]) => (
+          <div key={label} className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0 sm:py-3.5">
+            <dt className="text-muted">{label}</dt>
+            <dd className="text-right font-bold sm:text-lg">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    ),
   },
   {
-    number: "02",
-    title: "AI crafts your itinerary",
-    description:
-      "Our AI analyzes thousands of data points — weather, local events, traveler reviews — and generates a fully optimized plan in seconds.",
-    color: "text-purple-400",
-    border: "border-purple-500/30",
-    bg: "bg-purple-500/10",
+    title: "Read your day-by-day plan",
+    text: "Each day gets a title and a list of activities you can follow in order.",
+    tone: "bg-sun text-ink",
+    photo: "photo-1493976040374-85c8e12f0c0e",
+    visual: (
+      <ol className="space-y-4">
+        {plan.map((day) => (
+          <li key={day.day} className="flex gap-4">
+            <span className={`flex size-10 flex-shrink-0 items-center justify-center rounded-xl font-display font-bold ${day.dot}`}>{day.day}</span>
+            <div>
+              <p className="font-bold sm:text-lg">{day.title}</p>
+              <p className="text-soft">{day.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    ),
   },
   {
-    number: "03",
-    title: "Refine and personalize",
-    description:
-      "Chat with your AI assistant to swap activities, adjust pace, or add special experiences until the plan is exactly right for you.",
-    color: "text-emerald-400",
-    border: "border-emerald-500/30",
-    bg: "bg-emerald-500/10",
-  },
-  {
-    number: "04",
-    title: "Save and go explore",
-    description:
-      "Save your trip to the dashboard, track your itinerary on the go, and access everything offline — your adventure awaits.",
-    color: "text-orange-400",
-    border: "border-orange-500/30",
-    bg: "bg-orange-500/10",
+    title: "Ask for changes",
+    text: "Type “make day 2 slower” or “add a food market” and the plan updates.",
+    tone: "bg-lagoon-deep text-white",
+    photo: "photo-1528360983277-13d401cdc186",
+    visual: (
+      <div className="space-y-4">
+        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-ink px-4 py-3 text-white">Add a ramen stop on day 3</p>
+        <div className="w-fit max-w-[90%] rounded-2xl rounded-bl-sm bg-mist px-4 py-3">
+          <p className="font-bold">Day 3: Bamboo and river</p>
+          <p className="text-soft">Arashiyama grove, ramen lunch, boat on the Hozu</p>
+        </div>
+      </div>
+    ),
   },
 ];
 
-export default function HowItWorksSection() {
+const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+// Where card i sits when the scroll is at p (0 = first card, 2 = last): it slides up
+// tilted, lands flat, then tips back and shrinks as later cards land on it.
+// Adapted from "Scroll Stacking Cards" by kedhareswer: https://21st.dev/@kedhareswer/components/tilt-stack-scroll
+function pose(p, i) {
+  const enter = i === 0 ? 1 : 1 - Math.pow(1 - clamp(p - (i - 1), 0, 1), 3);
+  const depth = clamp(p - i, 0, 3);
+  return {
+    y: (1 - enter) * 130 - depth * 3.2,
+    scale: (1 - depth * 0.07) * (0.9 + 0.1 * enter),
+    rotateX: (1 - enter) * 22 - depth * 9,
+    rotateZ: (1 - enter) * (i % 2 ? 5 : -5),
+    shade: Math.min(depth, 2) * 0.34,
+  };
+}
+
+function StepCard({ step, index, progress, pinned }) {
+  const at = (key) => (v) => pose(v * (steps.length - 1), index)[key];
+  const y = useTransform(progress, (v) => `${at("y")(v)}%`);
+  const scale = useTransform(progress, at("scale"));
+  const rotateX = useTransform(progress, at("rotateX"));
+  const rotateZ = useTransform(progress, at("rotateZ"));
+  const shade = useTransform(progress, at("shade"));
+
   return (
-    <section className="py-24 relative overflow-hidden">
-      {/* BG accent */}
-      <div className="absolute right-0 top-1/2 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-sm font-semibold text-blue-400 uppercase tracking-widest mb-3"
-          >
-            Simple process
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-extrabold text-white"
-          >
-            How it works
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="mt-4 max-w-xl mx-auto text-lg text-slate-400"
-          >
-            From idea to itinerary in four simple steps.
-          </motion.p>
+    <motion.li
+      style={pinned ? { y, scale, rotateX, rotateZ, transformPerspective: 1400, originY: 0 } : undefined}
+      className={`grid overflow-hidden rounded-3xl shadow-lift lg:grid-cols-2 ${step.tone} ${
+        pinned ? "absolute inset-0" : "motion-safe:[@media(min-height:720px)]:sticky motion-safe:[@media(min-height:720px)]:top-24"
+      }`}
+    >
+      <div className="flex flex-col justify-between gap-5 p-6 sm:p-10">
+        <span className="font-display text-6xl font-extrabold leading-none sm:text-8xl">{index + 1}</span>
+        <div>
+          <h3 className="text-3xl font-bold sm:text-4xl">{step.title}</h3>
+          <p className="mt-3 max-w-md text-lg">{step.text}</p>
         </div>
+      </div>
+      <div className="relative isolate flex items-center justify-center p-5 sm:p-10">
+        <Image src={unsplash(step.photo, 1200)} alt="" fill sizes="(max-width: 1023px) 100vw, 40rem" className="-z-10 object-cover" />
+        <div className="w-full max-w-md rounded-2xl bg-white p-5 text-ink shadow-lift sm:p-7">{step.visual}</div>
+      </div>
+      {pinned && <motion.span style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-ink" />}
+    </motion.li>
+  );
+}
 
-        <div className="relative">
-          {/* Connecting line on large screens */}
-          <div className="hidden lg:block absolute top-12 left-[12.5%] w-3/4 h-px bg-gradient-to-r from-blue-500/30 via-purple-500/30 to-emerald-500/30" />
+export default function HowItWorksSection() {
+  const track = useRef(null);
+  const pinned = useMediaQuery(PINNED_QUERY);
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start 72px", "end end"] });
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {steps.map((step, idx) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.12 }}
-                className="relative text-center"
-              >
-                <div className={`mx-auto w-20 h-20 rounded-2xl ${step.bg} border ${step.border} flex items-center justify-center mb-6 relative z-10`}>
-                  <span className={`text-2xl font-black ${step.color}`}>{step.number}</span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-3">{step.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{step.description}</p>
-              </motion.div>
+  return (
+    <section ref={track} className={`relative bg-lagoon-tint ${pinned ? "h-[260svh]" : ""}`}>
+      <div className={pinned ? "sticky top-18 flex h-[calc(100svh-4.5rem)] flex-col overflow-clip py-12" : "py-20"}>
+        <h2 className="wrap text-4xl font-bold sm:text-5xl">From a place name to a plan you can follow</h2>
+        <div className={`wrap mt-10 ${pinned ? "min-h-0 flex-1" : ""}`}>
+          <ol className={pinned ? "relative h-full max-h-[34rem]" : "space-y-6"}>
+            {steps.map((step, i) => (
+              <StepCard key={`${step.title}-${pinned}`} step={step} index={i} progress={scrollYProgress} pinned={pinned} />
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

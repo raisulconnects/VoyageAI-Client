@@ -17,8 +17,8 @@ export default function DashboardLayout({ children }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="w-8 h-8 border-t-2 border-b-2 border-blue-500 rounded-full animate-spin" />
+      <div className="flex min-h-screen items-center justify-center">
+        <span className="spinner" role="status" aria-label="Loading" />
       </div>
     );
   }
@@ -28,10 +28,8 @@ export default function DashboardLayout({ children }) {
   return (
     <div className="flex">
       <Sidebar />
-      <div className="flex-1 overflow-y-auto min-h-[calc(100vh-80px)] p-4 sm:p-6 lg:p-8">
-        <div className="max-w-7xl mx-auto w-full">
-          {children}
-        </div>
+      <div className="min-h-[calc(100vh-4.5rem)] min-w-0 flex-1 bg-mist p-4 pb-28 sm:p-6 sm:pb-28 md:pb-10 lg:p-10">
+        <div className="mx-auto w-full max-w-7xl">{children}</div>
       </div>
     </div>
   );

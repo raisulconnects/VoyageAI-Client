@@ -83,7 +83,7 @@ export default function EditTripPage() {
   if (tripLoading) {
     return (
       <div className="py-20 flex justify-center h-64 items-center">
-        <div className="w-10 h-10 border-t-2 border-b-2 border-blue-500 rounded-full animate-spin"></div>
+        <div className="spinner"></div>
       </div>
     );
   }
@@ -91,8 +91,8 @@ export default function EditTripPage() {
   if (!trip) {
     return (
       <div className="py-20 flex flex-col items-center justify-center h-64">
-        <h2 className="text-2xl text-white mb-4">Trip not found</h2>
-        <Link href="/my-trips" className="text-blue-400 hover:text-blue-300">
+        <h2 className="text-2xl text-ink mb-4">Trip not found</h2>
+        <Link href="/my-trips" className="text-coral hover:text-coral-deep">
           ← Back to My Trips
         </Link>
       </div>
@@ -105,7 +105,7 @@ export default function EditTripPage() {
       <div className="flex items-center justify-between">
         <Link
           href={`/dashboard/trips/${params.id}`}
-          className="flex items-center text-slate-400 hover:text-white transition-colors"
+          className="flex items-center text-muted hover:text-ink transition-colors"
         >
           <HiOutlineArrowLeft className="h-5 w-5 mr-2" />
           Back to Trip
@@ -113,15 +113,15 @@ export default function EditTripPage() {
       </div>
 
       <div>
-        <h1 className="text-3xl font-bold text-white">Edit Trip</h1>
-        <p className="text-slate-400 mt-1">Update your trip details below.</p>
+        <h1 className="page-title">Edit Trip</h1>
+        <p className="text-muted mt-1">Update your trip details below.</p>
       </div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="glass-card p-6 md:p-8"
+        className="card p-6 md:p-8"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <ImageUpload
@@ -179,34 +179,34 @@ export default function EditTripPage() {
           />
 
           <div className="w-full">
-            <label htmlFor="notes" className="block text-sm font-medium text-slate-300 mb-2">
+            <label htmlFor="notes" className="label">
               Notes (Optional)
             </label>
             <textarea
               id="notes"
               rows={4}
-              className="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+              className="field resize-none"
               placeholder="Any specific places to visit, dietary requirements, or ideas..."
               {...register("notes")}
             />
           </div>
 
-          <div className="pt-4 flex items-center justify-end space-x-4 border-t border-white/10">
+          <div className="pt-4 flex items-center justify-end space-x-4 border-t border-line">
             <button
               type="button"
               onClick={() => router.back()}
-              className="px-6 py-2.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+              className="px-6 py-2.5 text-sm font-medium text-soft hover:text-ink transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)] disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+              className="btn btn-primary"
             >
               {isSubmitting ? (
                 <>
-                  <div className="w-4 h-4 border-t-2 border-b-2 border-white rounded-full animate-spin mr-2"></div>
+                  <div className="spinner"></div>
                   Saving...
                 </>
               ) : (

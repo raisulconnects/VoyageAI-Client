@@ -1,59 +1,117 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+}
+
 @theme {
-  --color-background: #0f172a;
-  --color-foreground: #f8fafc;
-  --color-primary: #3b82f6;
-  --color-primary-foreground: #ffffff;
-  --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-ink: #0a2e36;
+  --color-soft: #35545b;
+  --color-muted: #587076;
+  --color-line: #dae6e5;
+  --color-mist: #f1f7f6;
+
+  --color-coral: #d83a12;
+  --color-coral-deep: #b32c0a;
+  --color-coral-tint: #ffe8e0;
+  --color-lagoon: #0b7a7a;
+  --color-lagoon-deep: #075458;
+  --color-lagoon-tint: #dcf3f0;
+  --color-sun: #ffc53d;
+  --color-sun-deep: #855600;
+  --color-sun-tint: #fff2cf;
+
+  --shadow-lift: 0 18px 40px -18px rgb(10 46 54 / 0.28);
 }
 
-@layer utilities {
-  .glass {
-    @apply bg-slate-900/40 backdrop-blur-md border border-white/10;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-  .glass-card {
-    @apply bg-slate-800/40 backdrop-blur-lg border border-white/10 shadow-xl rounded-2xl;
+  body {
+    min-height: 100vh;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lagoon);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
   }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-coral text-white hover:bg-coral-deep;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:bg-mist;
+  }
+  .btn-sun {
+    @apply bg-sun text-ink hover:bg-[#ffd566];
+  }
+  .label {
+    @apply mb-2 block text-sm font-semibold text-ink;
+  }
+  .field {
+    @apply block min-h-12 w-full rounded-xl border border-[#b9cccb] bg-white px-4 py-3 text-ink transition-colors placeholder:text-muted hover:border-lagoon focus:border-lagoon focus:outline-none focus:ring-3 focus:ring-lagoon/20;
+  }
+  .link {
+    @apply font-semibold text-coral underline-offset-4 hover:text-coral-deep hover:underline;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .page-title {
+    @apply text-3xl font-bold text-ink sm:text-4xl;
+  }
+  .spinner {
+    @apply inline-block size-9 animate-spin rounded-full border-3 border-lagoon-tint border-t-lagoon;
+  }
+  .btn .spinner {
+    @apply size-4 border-2 border-white/40 border-t-white;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  /* Subtly dark gradient background */
-  background-image: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
-  background-attachment: fixed;
-}
-
-button {
-  cursor: pointer;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-input,
-textarea,
-select {
-  outline: none;
-}
-
-a {
-  text-decoration: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

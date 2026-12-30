@@ -1,14 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { HiOutlineMap, HiOutlineCurrencyDollar, HiOutlineLocationMarker, HiOutlineCalendar } from "react-icons/hi";
+import Link from "next/link";
+import { HiArrowRight, HiOutlinePlus, HiOutlineSparkles } from "react-icons/hi";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
 import TripCard from "@/components/cards/TripCard";
+import PlaceImage from "@/components/common/PlaceImage";
+import { formatDate, formatMoney } from "@/lib/ui";
 import { useQuery } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
-const COLORS = ['#3b82f6', '#10b981', '#a855f7', '#f59e0b'];
+const COLORS = ['#d83a12', '#0b7a7a', '#ffc53d', '#0a2e36', '#7cc4bd', '#f39a7e'];
+
+const TOOLTIP = {
+  contentStyle: { background: '#fff', borderColor: '#dae6e5', borderRadius: 12, color: '#0a2e36' },
+  itemStyle: { color: '#0a2e36' },
+};
+
+const daysUntil = (date) => Math.ceil((new Date(date) - new Date()) / 86400000);
 
 function aggregateBudgetBreakdown(trips) {
   const merged = {};
@@ -54,12 +63,11 @@ export default function DashboardPage() {
     }
   });
 
-  // Calculate dynamic stats
   const stats = [
-    { name: "Total Trips", value: statsData?.totalTrips || 0, icon: HiOutlineMap, color: "text-blue-400", bg: "bg-blue-500/20" },
-    { name: "Countries Visited", value: statsData?.countriesVisited || 0, icon: HiOutlineLocationMarker, color: "text-emerald-400", bg: "bg-emerald-500/20" },
-    { name: "Total Spent", value: `$${statsData?.totalSpent || 0}`, icon: HiOutlineCurrencyDollar, color: "text-purple-400", bg: "bg-purple-500/20" },
-    { name: "Upcoming Days", value: statsData?.upcomingDays !== null ? statsData?.upcomingDays : "-", icon: HiOutlineCalendar, color: "text-orange-400", bg: "bg-orange-500/20" },
+    { name: "Trips", value: statsData?.totalTrips || 0 },
+    { name: "Countries on your list", value: statsData?.countriesVisited || 0 },
+    { name: "Total budgeted", value: formatMoney(statsData?.totalSpent) },
+    { name: "Days until next trip", value: statsData?.upcomingDays ?? "None" },
   ];
 
   const budgetData = aggregateBudgetBreakdown(tripsData);
@@ -70,185 +78,123 @@ export default function DashboardPage() {
   const upcomingTrips = tripsData
     .filter(t => new Date(t.startDate) > new Date())
     .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
-    .slice(0, 2); // Show top 2
+    .slice(0, 3);
+  const [nextTrip, ...laterTrips] = upcomingTrips;
+  const daysToGo = nextTrip ? daysUntil(nextTrip.startDate) : null;
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-        <p className="text-slate-400 mt-1">Welcome back{user?.name ? `, ${user.name}` : ''}! Here's an overview of your travels.</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="page-title">{user?.name ? `Hi, ${user.name.split(" ")[0]}` : "Your travels"}</h1>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/add-destination" className="btn btn-secondary"><HiOutlinePlus className="size-5" /> Add a trip</Link>
+          <Link href="/ai-planner" className="btn btn-primary"><HiOutlineSparkles className="size-5" /> Plan with AI</Link>
+        </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {stats.map((stat, idx) => (
-          <motion.div
-            key={stat.name}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: idx * 0.1 }}
-            className="glass-card p-6"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-slate-400">{stat.name}</p>
-                {isStatsLoading ? (
-                  <div className="h-8 w-16 bg-white/10 rounded animate-pulse mt-1" />
-                ) : (
-                  <p className="text-2xl font-bold text-white mt-1">{stat.value}</p>
-                )}
-              </div>
-              <div className={`p-3 rounded-xl ${stat.bg}`}>
-                <stat.icon className={`h-6 w-6 ${stat.color}`} />
-              </div>
-            </div>
-          </motion.div>
+      {isTripsLoading ? (
+        <div className="h-80 animate-pulse rounded-3xl bg-lagoon-tint" />
+      ) : nextTrip ? (
+        <Link href={`/dashboard/trips/${nextTrip._id}`} className="group relative isolate flex min-h-80 flex-col justify-between overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-9">
+          <span className="absolute inset-0 -z-10">
+            <PlaceImage src={nextTrip.coverImage} alt="" sizes="(max-width: 768px) 100vw, 75vw" loading="eager" className="transition-transform duration-500 group-hover:scale-102" />
+            <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/30 to-ink/10" />
+          </span>
+          <span className="w-fit rounded-2xl bg-sun px-5 py-3 text-ink">
+            <span className="font-display text-3xl font-extrabold tracking-tight">{daysToGo}</span>
+            <span className="ml-2 font-semibold">{daysToGo === 1 ? "day to go" : "days to go"}</span>
+          </span>
+          <span>
+            <h2 className="text-3xl font-bold sm:text-5xl">{nextTrip.title}</h2>
+            <span className="mt-2 flex flex-wrap items-center gap-x-3 text-lg">
+              {nextTrip.destination}, {formatDate(nextTrip.startDate)}
+              <span className="inline-flex items-center gap-1 font-bold text-sun">Open trip <HiArrowRight /></span>
+            </span>
+          </span>
+        </Link>
+      ) : (
+        <div className="rounded-3xl bg-sun p-8 sm:p-12">
+          <h2 className="max-w-lg text-3xl font-bold sm:text-5xl">Nothing booked in yet. Where to?</h2>
+          <p className="mt-3 max-w-md text-lg">Give the planner a place, a budget and a number of days.</p>
+          <Link href="/ai-planner" className="btn btn-primary mt-6">Plan a trip</Link>
+        </div>
+      )}
+
+      <dl className="card grid grid-cols-2 gap-y-6 p-6 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.name} className="flex flex-col-reverse justify-end">
+            <dt className="text-muted">{stat.name}</dt>
+            <dd className="font-display text-3xl font-bold tracking-tight">
+              {isStatsLoading ? <span className="block h-9 w-16 animate-pulse rounded-lg bg-mist" /> : stat.value}
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main Content Area */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* Upcoming Trips */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-white">Upcoming Trips</h2>
-              <a href="/my-trips" className="text-sm font-medium text-blue-400 hover:text-blue-300">View all</a>
+      {laterTrips.length > 0 && (
+        <section>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-2xl font-bold">Coming up after that</h2>
+            <Link href="/my-trips" className="link">See all trips</Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {laterTrips.map((trip) => <TripCard key={trip._id} trip={trip} />)}
+          </div>
+        </section>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+        <section className="card min-w-0 p-6">
+          <h2 className="mb-6 text-2xl font-bold">Latest trip spending</h2>
+          {expenseData.length === 0 ? (
+            <p className="flex h-64 items-center justify-center rounded-xl bg-mist px-6 text-center text-soft">Expenses you log on a trip will show up here.</p>
+          ) : (
+            <div className="h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={expenseData}>
+                  <CartesianGrid stroke="#dae6e5" vertical={false} />
+                  <XAxis dataKey="day" stroke="#587076" fontSize={13} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#587076" fontSize={13} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                  <RechartsTooltip {...TOOLTIP} cursor={{ fill: '#f1f7f6' }} formatter={(value) => [formatMoney(value), "Spent"]} />
+                  <Bar isAnimationActive={false} dataKey="amount" fill="#0b7a7a" radius={[6, 6, 0, 0]} maxBarSize={56} />
+                </BarChart>
+              </ResponsiveContainer>
             </div>
-            
-            {isTripsLoading ? (
-              <div className="flex justify-center py-10">
-                <div className="w-8 h-8 border-t-2 border-b-2 border-blue-500 rounded-full animate-spin"></div>
-              </div>
-            ) : upcomingTrips.length === 0 ? (
-              <div className="glass-card p-8 text-center">
-                <p className="text-slate-400">No upcoming trips planned yet.</p>
-                <a href="/add-destination" className="inline-block mt-4 text-blue-400 hover:text-blue-300">Plan a trip →</a>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {upcomingTrips.map((trip) => (
-                  <TripCard key={trip._id} trip={trip} />
-                ))}
-              </div>
-            )}
-          </motion.div>
+          )}
+        </section>
 
-          {/* Daily Expenses Chart */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="glass-card p-6"
-          >
-            <h2 className="text-lg font-bold text-white mb-6">Recent Trip Expenses</h2>
-            {expenseData.length === 0 ? (
-              <div className="h-72 flex items-center justify-center text-slate-400">
-                <p>No expense data yet. Add expenses to your trips to see them here.</p>
-              </div>
-            ) : (
-              <div className="h-72">
+        <section className="card min-w-0 p-6">
+          <h2 className="mb-6 text-2xl font-bold">Where the budget goes</h2>
+          {budgetData.length === 0 ? (
+            <p className="flex h-64 items-center justify-center rounded-xl bg-mist px-6 text-center text-soft">Trips with a budget breakdown will be totalled here.</p>
+          ) : (
+            <>
+              <div className="relative h-52">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={expenseData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
-                    <XAxis dataKey="day" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                    <YAxis stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
-                    <RechartsTooltip 
-                      contentStyle={{ backgroundColor: '#0f172a', borderColor: '#ffffff20', borderRadius: '8px', color: '#fff' }}
-                      itemStyle={{ color: '#fff' }}
-                      cursor={{ fill: '#ffffff05' }}
-                    />
-                    <Bar dataKey="amount" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                  </BarChart>
+                  <PieChart>
+                    <Pie isAnimationActive={false} data={budgetData} cx="50%" cy="50%" innerRadius={66} outerRadius={94} paddingAngle={2} dataKey="value" stroke="none">
+                      {budgetData.map((entry, index) => <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />)}
+                    </Pie>
+                    <RechartsTooltip {...TOOLTIP} formatter={(value) => formatMoney(value)} />
+                  </PieChart>
                 </ResponsiveContainer>
-              </div>
-            )}
-          </motion.div>
-        </div>
-
-        {/* Sidebar Widgets */}
-        <div className="space-y-8">
-          {/* Budget Distribution */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="glass-card p-6"
-          >
-            <h2 className="text-lg font-bold text-white mb-6">Budget Distribution</h2>
-            {budgetData.length === 0 ? (
-              <div className="h-64 flex items-center justify-center text-slate-400 text-center">
-                <p>No budget data yet.<br />Add a budget breakdown to your trips.</p>
-              </div>
-            ) : (
-              <>
-                <div className="h-64 relative">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={budgetData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={60}
-                        outerRadius={80}
-                        paddingAngle={5}
-                        dataKey="value"
-                        stroke="none"
-                      >
-                        {budgetData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <RechartsTooltip 
-                         contentStyle={{ backgroundColor: '#0f172a', borderColor: '#ffffff20', borderRadius: '8px', color: '#fff' }}
-                         itemStyle={{ color: '#fff' }}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                    <span className="text-2xl font-bold text-white">{formatCurrency(totalBudget)}</span>
-                    <span className="text-xs text-slate-400">Total</span>
-                  </div>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="font-display text-2xl font-bold">{formatCurrency(totalBudget)}</span>
+                  <span className="text-sm text-muted">Total</span>
                 </div>
-                <div className="mt-4 grid grid-cols-2 gap-4">
-                   {budgetData.map((item, idx) => (
-                     <div key={item.name} className="flex items-center">
-                       <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: COLORS[idx] }} />
-                       <div>
-                         <p className="text-xs text-slate-400">{item.name}</p>
-                         <p className="text-sm font-semibold text-white">${item.value}</p>
-                       </div>
-                     </div>
-                   ))}
-                </div>
-              </>
-            )}
-          </motion.div>
-
-          {/* Quick Actions */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="glass-card p-6"
-          >
-            <h2 className="text-lg font-bold text-white mb-4">Quick Actions</h2>
-            <div className="space-y-3">
-              <a href="/add-destination" className="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
-                <span className="text-sm font-medium text-slate-300 group-hover:text-white">Plan a new trip</span>
-                <span className="text-blue-400">→</span>
-              </a>
-              <a href="/ai-planner" className="flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 transition-colors group">
-                <span className="text-sm font-medium text-slate-300 group-hover:text-white">Ask AI Assistant</span>
-                <span className="text-purple-400">✨</span>
-              </a>
-            </div>
-          </motion.div>
-        </div>
+              </div>
+              <ul className="mt-5 space-y-2">
+                {budgetData.map((item, idx) => (
+                  <li key={item.name} className="flex items-center gap-3">
+                    <span className="size-3 rounded-full" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
+                    <span className="text-soft">{item.name}</span>
+                    <span className="ml-auto font-bold">{formatMoney(item.value)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
       </div>
     </div>
   );

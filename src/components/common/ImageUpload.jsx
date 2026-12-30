@@ -76,12 +76,12 @@ export default function ImageUpload({ value, onChange, label = "Cover Image" }) 
 
   return (
     <div>
-      <label className="block text-sm font-medium text-slate-300 mb-2">
+      <label className="label">
         {label}
       </label>
 
       {preview ? (
-        <div className="relative rounded-xl overflow-hidden border border-white/10 group">
+        <div className="relative rounded-xl overflow-hidden border border-line group">
           <div className="relative h-48 w-full">
             <Image
               src={preview}
@@ -105,18 +105,18 @@ export default function ImageUpload({ value, onChange, label = "Cover Image" }) 
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="w-full h-48 rounded-xl border-2 border-dashed border-white/10 hover:border-blue-500/50 bg-slate-900/50 flex flex-col items-center justify-center gap-3 transition-all hover:bg-slate-900/80 disabled:opacity-50"
+          className="w-full h-48 rounded-xl border-2 border-dashed border-line hover:border-lagoon bg-mist flex flex-col items-center justify-center gap-3 transition-all hover:bg-mist disabled:opacity-50"
         >
           {uploading ? (
-            <div className="w-8 h-8 border-t-2 border-b-2 border-blue-500 rounded-full animate-spin" />
+            <div className="spinner" />
           ) : (
             <>
-              <HiOutlinePhotograph className="h-10 w-10 text-slate-500" />
+              <HiOutlinePhotograph className="h-10 w-10 text-muted" />
               <div className="text-center">
-                <p className="text-sm font-medium text-slate-400">
+                <p className="text-sm font-medium text-muted">
                   Click to upload an image
                 </p>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-muted mt-1">
                   JPG, PNG, or WebP. Max 5MB.
                 </p>
               </div>

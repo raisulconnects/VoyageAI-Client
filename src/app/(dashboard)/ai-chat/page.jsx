@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { HiOutlinePaperAirplane, HiOutlineSparkles, HiOutlineUser } from "react-icons/hi";
+import { useEffect, useRef, useState } from "react";
+import { HiOutlinePaperAirplane } from "react-icons/hi";
+import { ChatBubble, TypingDots } from "@/components/common/Chat";
 import api from "@/lib/api";
 import { toast } from "sonner";
+
+const SUGGESTIONS = [
+  "What should I eat in Kyoto?",
+  "Best month to see Patagonia?",
+  "What do I pack for a safari?",
+];
 
 export default function AIChatPage() {
   const [messages, setMessages] = useState([
@@ -12,6 +18,12 @@ export default function AIChatPage() {
   ]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const endRef = useRef(null);
+
+  useEffect(() => {
+    if (messages.length > 1) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [messages, isTyping]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!input.trim()) return;
@@ -50,92 +62,32 @@ export default function AIChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-140px)] max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-white flex items-center">
-          <HiOutlineSparkles className="mr-3 text-purple-400" />
-          AI Travel Assistant
-        </h1>
-        <p className="text-slate-400 mt-1">Ask anything about your destinations, itineraries, or travel tips.</p>
-      </div>
+    <div className="mx-auto flex h-[calc(100dvh-13rem)] max-w-4xl flex-col md:h-[calc(100dvh-10rem)]">
+      <h1 className="page-title mb-5">Ask about your trip</h1>
 
-      {/* Chat Container */}
-      <div className="flex-1 glass-card overflow-hidden flex flex-col relative">
-        
-        {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 hide-scrollbar">
-          {messages.map((msg) => (
-            <motion.div
-              key={msg.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-            >
-              <div className={`flex max-w-[80%] ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}>
-                
-                {/* Avatar */}
-                <div className={`flex-shrink-0 h-8 w-8 rounded-full flex items-center justify-center ${
-                  msg.role === "user" ? "ml-3 bg-blue-600" : "mr-3 bg-purple-600"
-                }`}>
-                  {msg.role === "user" ? <HiOutlineUser className="h-5 w-5 text-white" /> : <span className="text-sm">✨</span>}
-                </div>
-
-                {/* Bubble */}
-                <div className={`px-4 py-3 rounded-2xl ${
-                  msg.role === "user" 
-                    ? "bg-blue-600 text-white rounded-tr-none shadow-[0_0_15px_rgba(37,99,235,0.3)]" 
-                    : "bg-slate-800/80 border border-white/10 text-slate-200 rounded-tl-none shadow-lg"
-                }`}>
-                  <p className="text-sm leading-relaxed">{msg.content}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-
-          {isTyping && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex justify-start"
-            >
-              <div className="flex max-w-[80%] flex-row">
-                <div className="flex-shrink-0 h-8 w-8 rounded-full bg-purple-600 flex items-center justify-center mr-3">
-                  <span className="text-sm">✨</span>
-                </div>
-                <div className="px-5 py-4 rounded-2xl bg-slate-800/80 border border-white/10 rounded-tl-none shadow-lg flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" />
-                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }} />
-                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }} />
-                </div>
-              </div>
-            </motion.div>
+      <div className="card flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6" aria-live="polite">
+          {messages.map((msg) => <ChatBubble key={msg.id} role={msg.role}>{msg.content}</ChatBubble>)}
+          {messages.length === 1 && (
+            <div className="flex flex-wrap gap-2 pt-2">
+              {SUGGESTIONS.map((text) => (
+                <button key={text} onClick={() => setInput(text)} className="min-h-11 rounded-full bg-sun-tint px-4 text-left font-semibold transition-colors hover:bg-sun">{text}</button>
+              ))}
+            </div>
           )}
-
+          {isTyping && <TypingDots />}
+          <div ref={endRef} />
         </div>
 
-        {/* Input Area */}
-        <div className="p-4 bg-slate-900/80 border-t border-white/10 backdrop-blur-md">
-          <form onSubmit={handleSubmit} className="relative flex items-center">
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about your trip to Japan..."
-              className="w-full bg-slate-800 border border-white/10 rounded-full pl-5 pr-14 py-3.5 text-white placeholder-slate-400 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/50 transition-all"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || isTyping}
-              className="absolute right-2 p-2 bg-purple-600 hover:bg-purple-500 text-white rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_10px_rgba(168,85,247,0.4)]"
-            >
-              <HiOutlinePaperAirplane className="h-5 w-5 transform rotate-90" />
+        <div className="border-t border-line p-4">
+          <form onSubmit={handleSubmit} className="flex gap-2">
+            <input type="text" value={input} onChange={(e) => setInput(e.target.value)} aria-label="Your question" placeholder="Ask about food, weather, customs…" className="field" />
+            <button type="submit" aria-label="Send" disabled={!input.trim() || isTyping} className="btn btn-primary px-4">
+              <HiOutlinePaperAirplane className="size-5 rotate-90" />
             </button>
           </form>
-          <div className="mt-2 text-center">
-            <p className="text-xs text-slate-500">VoyageAI can make mistakes. Consider verifying important travel info.</p>
-          </div>
+          <p className="mt-2 text-sm text-muted">Answers can be wrong. Check visas, prices and opening times before you book.</p>
         </div>
-
       </div>
     </div>
   );

@@ -98,29 +98,29 @@ export default function TermsPage() {
         transition={{ duration: 0.5 }}
         className="text-center mb-16"
       >
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-          Terms of <span className="text-gradient">Service</span>
+        <h1 className="text-4xl md:text-5xl font-bold text-ink mb-4">
+          Terms of <span className="text-coral">Service</span>
         </h1>
-        <p className="text-slate-400">Last updated: July 20, 2026</p>
+        <p className="text-muted">Last updated: July 20, 2026</p>
       </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="glass-card p-8 md:p-12 space-y-10"
+        className="card p-8 md:p-12 space-y-10"
       >
-        <p className="text-slate-300 leading-relaxed">
+        <p className="text-soft leading-relaxed">
           Welcome to VoyageAI. These Terms of Service govern your use of our AI-powered travel
           planning platform. Please read them carefully before using the service.
         </p>
 
         {sections.map((section, idx) => (
           <div key={idx}>
-            <h2 className="text-xl font-bold text-white mb-4">{section.title}</h2>
+            <h2 className="text-xl font-bold text-ink mb-4">{section.title}</h2>
             <ul className="space-y-3">
               {section.content.map((item, i) => (
-                <li key={i} className="text-slate-300 leading-relaxed pl-4 border-l border-white/10">
+                <li key={i} className="text-soft leading-relaxed pl-4 border-l border-line">
                   {item}
                 </li>
               ))}
@@ -135,12 +135,12 @@ export default function TermsPage() {
         transition={{ duration: 0.5, delay: 0.3 }}
         className="mt-12 text-center"
       >
-        <p className="text-slate-400 mb-4">
+        <p className="text-muted mb-4">
           Have questions about our terms?
         </p>
         <Link
           href="/contact"
-          className="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(37,99,235,0.6)]"
+          className="btn btn-primary"
         >
           Contact Us
         </Link>
