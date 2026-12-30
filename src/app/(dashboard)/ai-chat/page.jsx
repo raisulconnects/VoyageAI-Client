@@ -37,10 +37,9 @@ export default function AIChatPage() {
     setIsTyping(true);
 
     try {
-      // Build history including the current user message, skip initial AI greeting
-      const allMessages = [...messages, userMessage];
-      const firstUserIdx = allMessages.findIndex((m) => m.role === "user");
-      const historyToSend = allMessages.slice(firstUserIdx).map((msg) => ({
+      // Earlier messages only: the server adds the new one. Skips the greeting, which the AI never sent.
+      const firstUserIdx = messages.findIndex((m) => m.role === "user");
+      const historyToSend = (firstUserIdx === -1 ? [] : messages.slice(firstUserIdx)).map((msg) => ({
         role: msg.role === "ai" ? "model" : "user",
         content: msg.content,
       }));

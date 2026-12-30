@@ -37,6 +37,7 @@ const fetchApi = async (endpoint, options = {}) => {
   if (!response.ok) {
     const message = data?.error || data?.message || "Something went wrong";
     const error = new Error(message);
+    error.status = response.status;
     error.response = { data };
     throw error;
   }
