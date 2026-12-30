@@ -58,7 +58,7 @@ const steps = [
   {
     title: "Ask for changes",
     text: "Type “make day 2 slower” or “add a food market” and the plan updates.",
-    tone: "bg-lagoon-deep text-white",
+    tone: "bg-lagoon-deep text-white dark:bg-lagoon",
     photo: "photo-1528360983277-13d401cdc186",
     visual: (
       <div className="space-y-4">
@@ -126,7 +126,7 @@ export default function HowItWorksSection() {
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   return (
-    <section ref={track} className={`relative bg-lagoon-tint ${pinned ? "h-[260svh]" : ""}`}>
+    <section ref={track} className={`relative bg-lagoon-tint dark:bg-mist ${pinned ? "h-[260svh]" : ""}`}>
       <div className={pinned ? "sticky top-0 flex h-svh flex-col overflow-clip pb-10 pt-28" : "py-20"}>
         <h2 className="wrap text-4xl font-bold sm:text-5xl">From a place name to a plan you can follow</h2>
         <div className={`wrap mt-10 ${pinned ? "min-h-0 flex-1" : ""}`}>
