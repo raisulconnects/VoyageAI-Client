@@ -20,11 +20,11 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden bg-ink">
+    <section className="relative isolate -mt-22 flex min-h-svh flex-col justify-between overflow-hidden bg-ink">
       <BackgroundVideo name="hero" alt="Boat crossing a turquoise bay below green hills" preload />
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink/85 via-ink/45 via-45% to-ink/45" />
 
-      <div className="wrap pt-14 sm:pt-20">
+      <div className="wrap pt-32 sm:pt-38">
         <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-7xl">
           Name a place. Get the whole trip planned.
         </h1>
@@ -36,7 +36,7 @@ export default function HeroSection() {
       <div className="wrap pb-18 pt-12 sm:pb-14">
         <form
           onSubmit={(e) => { e.preventDefault(); startPlan(place); }}
-          className="flex max-w-3xl flex-col gap-3 rounded-2xl bg-white p-3 shadow-lift sm:flex-row sm:items-center"
+          className="flex max-w-3xl flex-col gap-3 rounded-2xl bg-surface p-3 shadow-lift sm:flex-row sm:items-center"
         >
           <label className="flex min-h-14 flex-1 items-center gap-3 rounded-xl px-3 focus-within:bg-mist">
             <HiOutlineLocationMarker className="size-6 flex-shrink-0 text-coral" />

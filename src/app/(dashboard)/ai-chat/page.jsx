@@ -62,7 +62,7 @@ export default function AIChatPage() {
   };
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-13rem)] max-w-4xl flex-col md:h-[calc(100dvh-10rem)]">
+    <div className="mx-auto flex h-[calc(100dvh-14rem)] max-w-4xl flex-col md:h-[calc(100dvh-11rem)]">
       <h1 className="page-title mb-5">Ask about your trip</h1>
 
       <div className="card flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -71,7 +71,7 @@ export default function AIChatPage() {
           {messages.length === 1 && (
             <div className="flex flex-wrap gap-2 pt-2">
               {SUGGESTIONS.map((text) => (
-                <button key={text} onClick={() => setInput(text)} className="min-h-11 rounded-full bg-sun-tint px-4 text-left font-semibold transition-colors hover:bg-sun">{text}</button>
+                <button key={text} onClick={() => setInput(text)} className="min-h-11 rounded-full bg-sun-tint px-4 text-left font-semibold transition-colors hover:bg-sun hover:text-night dark:bg-sun dark:text-night dark:hover:bg-[#ffd566]">{text}</button>
               ))}
             </div>
           )}

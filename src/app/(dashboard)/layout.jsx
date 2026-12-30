@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-[60vh] items-center justify-center">
         <span className="spinner" role="status" aria-label="Loading" />
       </div>
     );
@@ -26,9 +26,9 @@ export default function DashboardLayout({ children }) {
   if (!user) return null;
 
   return (
-    <div className="flex">
+    <div className="-mt-22 flex app-bg min-h-screen pt-22">
       <Sidebar />
-      <div className="min-h-[calc(100vh-4.5rem)] min-w-0 flex-1 bg-mist p-4 pb-28 sm:p-6 sm:pb-28 md:pb-10 lg:p-10">
+      <div className="min-w-0 flex-1 p-4 pb-28 sm:p-6 sm:pb-28 md:pb-10 lg:px-10 lg:pt-6">
         <div className="mx-auto w-full max-w-7xl">{children}</div>
       </div>
     </div>

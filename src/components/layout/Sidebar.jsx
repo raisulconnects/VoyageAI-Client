@@ -12,8 +12,8 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="sticky top-18 hidden h-[calc(100vh-4.5rem)] w-64 flex-shrink-0 flex-col border-r border-line bg-white md:flex">
-        <nav className="flex-1 space-y-1 overflow-y-auto p-4" aria-label="Your account">
+      <aside className="sticky top-22 ml-4 hidden h-[calc(100dvh-6.5rem)] w-64 flex-shrink-0 flex-col rounded-3xl border border-line bg-surface md:flex">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Your account">
           {appNavigation.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -22,7 +22,7 @@ export default function Sidebar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={`flex min-h-11 items-center gap-3 rounded-xl px-4 font-semibold transition-colors ${
-                  isActive ? "bg-ink text-white" : "text-soft hover:bg-mist hover:text-ink"
+                  isActive ? "bg-strong text-white" : "text-soft hover:bg-mist hover:text-ink"
                 }`}
               >
                 <item.icon className={`size-5 flex-shrink-0 ${isActive ? "text-sun" : "text-lagoon"}`} />
@@ -32,7 +32,7 @@ export default function Sidebar() {
           })}
         </nav>
         {user && (
-          <Link href="/profile" className="m-4 flex items-center gap-3 rounded-xl bg-mist p-3 transition-colors hover:bg-lagoon-tint">
+          <Link href="/profile" className="m-3 flex items-center gap-3 rounded-xl bg-mist p-3 transition-colors hover:bg-lagoon-tint">
             <Avatar user={user} />
             <span className="min-w-0">
               <span className="block truncate font-semibold text-ink">{user.name}</span>
@@ -42,7 +42,7 @@ export default function Sidebar() {
         )}
       </aside>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Quick access">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Quick access">
         {appNavigation.slice(0, 4).map((item) => {
           const isActive = pathname === item.href;
           return (

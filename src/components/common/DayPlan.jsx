@@ -1,4 +1,4 @@
-const TONES = ["bg-coral text-white", "bg-sun text-ink", "bg-lagoon text-white"];
+const TONES = ["bg-coral text-white", "bg-sun text-night", "bg-lagoon text-white"];
 
 export default function DayPlan({ days = [] }) {
   return (

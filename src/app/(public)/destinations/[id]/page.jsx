@@ -42,13 +42,13 @@ export default function DestinationDetailsPage() {
 
   return (
     <>
-      <div className="relative isolate flex min-h-[65vh] flex-col justify-between overflow-hidden bg-ink">
+      <div className="relative isolate -mt-22 flex min-h-[75vh] flex-col justify-between overflow-hidden bg-ink">
         <div className="absolute inset-0 -z-10">
           <PlaceImage src={dest.image} alt={dest.name} sizes="100vw" loading="eager" />
           <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/15 to-ink/35" />
         </div>
-        <div className="wrap pt-6">
-          <Link href="/explore" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 font-semibold text-ink hover:bg-mist">
+        <div className="wrap pt-26">
+          <Link href="/explore" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface px-4 font-semibold text-ink hover:bg-mist">
             <HiArrowLeft /> All destinations
           </Link>
         </div>

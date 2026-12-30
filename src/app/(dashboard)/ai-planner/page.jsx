@@ -156,7 +156,7 @@ export default function AIPlannerPage() {
             <legend className="label">Travel style</legend>
             <div className="flex flex-wrap gap-2">
               {TRAVEL_STYLES.map(([value, name]) => (
-                <label key={value} className="flex min-h-11 cursor-pointer items-center rounded-full bg-mist px-4 font-semibold transition-colors hover:bg-lagoon-tint has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-lagoon">
+                <label key={value} className="flex min-h-11 cursor-pointer items-center rounded-full bg-mist px-4 dark:bg-lagoon-tint font-semibold transition-colors hover:bg-lagoon-tint has-checked:bg-strong has-checked:text-white dark:has-checked:bg-sun dark:has-checked:text-night has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-lagoon">
                   <input type="radio" name="travelStyle" value={value} defaultChecked={value === "balanced"} className="sr-only" />
                   {name}
                 </label>

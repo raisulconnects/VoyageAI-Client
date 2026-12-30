@@ -15,7 +15,7 @@ const request = [
 
 const plan = [
   { day: 1, title: "Arrive and wander Gion", text: "Hanamikoji walk, dinner in Pontocho", dot: "bg-coral text-white" },
-  { day: 2, title: "Shrines before the crowds", text: "Fushimi Inari at sunrise, Nishiki Market", dot: "bg-sun text-ink" },
+  { day: 2, title: "Shrines before the crowds", text: "Fushimi Inari at sunrise, Nishiki Market", dot: "bg-sun text-night" },
   { day: 3, title: "Bamboo and river", text: "Arashiyama grove, boat on the Hozu", dot: "bg-lagoon text-white" },
 ];
 
@@ -39,7 +39,7 @@ const steps = [
   {
     title: "Read your day-by-day plan",
     text: "Each day gets a title and a list of activities you can follow in order.",
-    tone: "bg-sun text-ink",
+    tone: "bg-sun text-night",
     photo: "photo-1493976040374-85c8e12f0c0e",
     visual: (
       <ol className="space-y-4">
@@ -62,7 +62,7 @@ const steps = [
     photo: "photo-1528360983277-13d401cdc186",
     visual: (
       <div className="space-y-4">
-        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-ink px-4 py-3 text-white">Add a ramen stop on day 3</p>
+        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-strong px-4 py-3 text-white">Add a ramen stop on day 3</p>
         <div className="w-fit max-w-[90%] rounded-2xl rounded-bl-sm bg-mist px-4 py-3">
           <p className="font-bold">Day 3: Bamboo and river</p>
           <p className="text-soft">Arashiyama grove, ramen lunch, boat on the Hozu</p>
@@ -113,7 +113,7 @@ function StepCard({ step, index, progress, pinned }) {
       </div>
       <div className="relative isolate flex items-center justify-center p-5 sm:p-10">
         <Image src={unsplash(step.photo, 1200)} alt="" fill sizes="(max-width: 1023px) 100vw, 40rem" className="-z-10 object-cover" />
-        <div className="w-full max-w-md rounded-2xl bg-white p-5 text-ink shadow-lift sm:p-7">{step.visual}</div>
+        <div className="w-full max-w-md rounded-2xl bg-surface p-5 text-ink shadow-lift sm:p-7">{step.visual}</div>
       </div>
       {pinned && <motion.span style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-ink" />}
     </motion.li>
@@ -123,11 +123,11 @@ function StepCard({ step, index, progress, pinned }) {
 export default function HowItWorksSection() {
   const track = useRef(null);
   const pinned = useMediaQuery(PINNED_QUERY);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start 72px", "end end"] });
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   return (
     <section ref={track} className={`relative bg-lagoon-tint ${pinned ? "h-[260svh]" : ""}`}>
-      <div className={pinned ? "sticky top-18 flex h-[calc(100svh-4.5rem)] flex-col overflow-clip py-12" : "py-20"}>
+      <div className={pinned ? "sticky top-0 flex h-svh flex-col overflow-clip pb-10 pt-28" : "py-20"}>
         <h2 className="wrap text-4xl font-bold sm:text-5xl">From a place name to a plan you can follow</h2>
         <div className={`wrap mt-10 ${pinned ? "min-h-0 flex-1" : ""}`}>
           <ol className={pinned ? "relative h-full max-h-[34rem]" : "space-y-6"}>

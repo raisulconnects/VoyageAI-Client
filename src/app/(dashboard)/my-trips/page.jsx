@@ -48,7 +48,7 @@ export default function MyTripsPage() {
               onClick={() => setFilter(status)}
               aria-pressed={filter === status}
               className={`min-h-11 whitespace-nowrap rounded-full px-5 font-semibold transition-colors ${
-                filter === status ? "bg-ink text-white" : "bg-white text-ink hover:bg-lagoon-tint"
+                filter === status ? "bg-strong text-white" : "bg-surface text-ink hover:bg-lagoon-tint"
               }`}
             >
               {status}

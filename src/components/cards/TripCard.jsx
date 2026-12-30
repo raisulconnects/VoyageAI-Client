@@ -57,7 +57,7 @@ export default function TripCard({ trip }) {
         onClick={toggleSave}
         aria-pressed={isSaved}
         aria-label={isSaved ? `Remove ${trip.title} from saved trips` : `Save ${trip.title}`}
-        className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white text-coral transition-colors hover:bg-coral-tint"
+        className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-surface text-coral transition-colors hover:bg-coral-tint"
       >
         {isSaved ? <HiHeart className="size-6" /> : <HiOutlineHeart className="size-6" />}
       </button>

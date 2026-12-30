@@ -10,7 +10,7 @@ import BackgroundVideo from "@/components/common/BackgroundVideo";
 export default function ExpandingVideoSection() {
   const track = useRef(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start 72px", "end end"] });
+  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
 
   const insetY = useTransform(scrollYProgress, [0, 0.7], [16, 0]);
   const insetX = useTransform(scrollYProgress, [0, 0.7], [24, 0]);
@@ -25,7 +25,7 @@ export default function ExpandingVideoSection() {
       <motion.div
         key={reduced ? "still" : "moving"} // remount so scroll-driven styles do not linger
         style={reduced ? undefined : { clipPath }}
-        className="sticky top-18 isolate flex h-[calc(100svh-4.5rem)] items-center justify-center overflow-hidden motion-reduce:relative motion-reduce:top-0"
+        className="sticky top-0 isolate flex h-svh items-center justify-center overflow-hidden motion-reduce:relative"
       >
         <motion.div style={reduced ? undefined : { scale }} className="absolute inset-0 -z-10">
           <BackgroundVideo name="world" alt="Turquoise lagoon with forested islands and limestone peaks" buttonClassName="bottom-6 right-6">

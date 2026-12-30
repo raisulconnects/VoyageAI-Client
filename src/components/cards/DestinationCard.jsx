@@ -10,7 +10,7 @@ export default function DestinationCard({ dest, className = "h-96", sizes = "(ma
       <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/25 via-50% to-transparent" />
       <span className="absolute inset-x-4 top-4 flex items-center justify-between">
         <span className={`chip ${CATEGORY_STYLES[dest.category] || CATEGORY_STYLES.Urban}`}>{dest.category}</span>
-        <span className="chip bg-white text-ink"><HiStar className="size-4 text-[#e09a00]" />{dest.rating}</span>
+        <span className="chip bg-surface text-ink"><HiStar className="size-4 text-[#e09a00]" />{dest.rating}</span>
       </span>
       <span className="absolute inset-x-5 bottom-5 text-white">
         <span className="block font-display text-2xl font-bold leading-tight tracking-tight">{dest.name}</span>

@@ -2,7 +2,7 @@ import { HiOutlineChartPie, HiOutlineChatAlt2, HiOutlineCollection } from "react
 
 const features = [
   { icon: HiOutlineChatAlt2, title: "A travel chat that keeps up", text: "Ask about food, customs, packing or getting around, and keep asking follow-ups.", tone: "bg-coral text-white" },
-  { icon: HiOutlineChartPie, title: "A budget you can see", text: "Set a budget per trip and see where the money goes on your dashboard.", tone: "bg-sun text-ink" },
+  { icon: HiOutlineChartPie, title: "A budget you can see", text: "Set a budget per trip and see where the money goes on your dashboard.", tone: "bg-sun text-night" },
   { icon: HiOutlineCollection, title: "Every trip in one place", text: "Planning, upcoming and completed trips, with your favourites saved for later.", tone: "bg-lagoon-deep text-white" },
 ];
 

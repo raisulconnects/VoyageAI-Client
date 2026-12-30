@@ -17,7 +17,7 @@ export default function useMediaQuery(query) {
 
 // Screens with enough room for sections that pin while you scroll.
 export const PINNED_QUERY =
-  "(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
+  "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
 
 // Use this rather than framer-motion's useReducedMotion, which breaks hydration in server-rendered pages.
 export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");

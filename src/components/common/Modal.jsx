@@ -43,7 +43,7 @@ export default function Modal({ isOpen, onClose, title, children, maxWidth = "ma
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.25 }}
-            className={`relative ${maxWidth} w-full bg-white border border-line rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col`}
+            className={`relative ${maxWidth} w-full bg-surface border border-line rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col`}
           >
             {/* Header */}
             {title && (

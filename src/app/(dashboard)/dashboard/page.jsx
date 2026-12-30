@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { HiArrowRight, HiOutlinePlus, HiOutlineSparkles } from "react-icons/hi";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
+import NoTripsCard from "@/components/sections/NoTripsCard";
 import TripCard from "@/components/cards/TripCard";
 import PlaceImage from "@/components/common/PlaceImage";
 import { formatDate, formatMoney } from "@/lib/ui";
@@ -10,11 +11,11 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 
-const COLORS = ['#d83a12', '#0b7a7a', '#ffc53d', '#0a2e36', '#7cc4bd', '#f39a7e'];
+const COLORS = ['#d83a12', 'var(--text-color-lagoon)', '#ffc53d', '#4f83d1', '#7cc4bd', '#f39a7e'];
 
 const TOOLTIP = {
-  contentStyle: { background: '#fff', borderColor: '#dae6e5', borderRadius: 12, color: '#0a2e36' },
-  itemStyle: { color: '#0a2e36' },
+  contentStyle: { background: 'var(--color-surface)', borderColor: 'var(--color-line)', borderRadius: 12, color: 'var(--text-color-ink)' },
+  itemStyle: { color: 'var(--text-color-ink)' },
 };
 
 const daysUntil = (date) => Math.ceil((new Date(date) - new Date()) / 86400000);
@@ -64,10 +65,10 @@ export default function DashboardPage() {
   });
 
   const stats = [
-    { name: "Trips", value: statsData?.totalTrips || 0 },
-    { name: "Countries on your list", value: statsData?.countriesVisited || 0 },
-    { name: "Total budgeted", value: formatMoney(statsData?.totalSpent) },
-    { name: "Days until next trip", value: statsData?.upcomingDays ?? "None" },
+    { name: "Trips", value: statsData?.totalTrips || 0, tone: "bg-coral-tint text-coral-deep dark:bg-coral dark:text-white" },
+    { name: "Countries on your list", value: statsData?.countriesVisited || 0, tone: "bg-lagoon-tint text-lagoon-deep dark:bg-lagoon dark:text-white" },
+    { name: "Total budgeted", value: formatMoney(statsData?.totalSpent), tone: "bg-sun-tint text-sun-deep dark:bg-sun dark:text-night" },
+    { name: "Days until next trip", value: statsData?.upcomingDays ?? "None", tone: "bg-sky-tint text-sky-deep dark:bg-[#3567c6] dark:text-white" },
   ];
 
   const budgetData = aggregateBudgetBreakdown(tripsData);
@@ -100,7 +101,7 @@ export default function DashboardPage() {
             <PlaceImage src={nextTrip.coverImage} alt="" sizes="(max-width: 768px) 100vw, 75vw" loading="eager" className="transition-transform duration-500 group-hover:scale-102" />
             <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/30 to-ink/10" />
           </span>
-          <span className="w-fit rounded-2xl bg-sun px-5 py-3 text-ink">
+          <span className="sunset w-fit rounded-2xl px-5 py-3 text-night">
             <span className="font-display text-3xl font-extrabold tracking-tight">{daysToGo}</span>
             <span className="ml-2 font-semibold">{daysToGo === 1 ? "day to go" : "days to go"}</span>
           </span>
@@ -113,19 +114,15 @@ export default function DashboardPage() {
           </span>
         </Link>
       ) : (
-        <div className="rounded-3xl bg-sun p-8 sm:p-12">
-          <h2 className="max-w-lg text-3xl font-bold sm:text-5xl">Nothing booked in yet. Where to?</h2>
-          <p className="mt-3 max-w-md text-lg">Give the planner a place, a budget and a number of days.</p>
-          <Link href="/ai-planner" className="btn btn-primary mt-6">Plan a trip</Link>
-        </div>
+        <NoTripsCard />
       )}
 
-      <dl className="card grid grid-cols-2 gap-y-6 p-6 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.name} className="flex flex-col-reverse justify-end">
-            <dt className="text-muted">{stat.name}</dt>
-            <dd className="font-display text-3xl font-bold tracking-tight">
-              {isStatsLoading ? <span className="block h-9 w-16 animate-pulse rounded-lg bg-mist" /> : stat.value}
+          <div key={stat.name} className={`flex flex-col-reverse justify-end rounded-2xl p-5 sm:p-6 ${stat.tone}`}>
+            <dt className="font-semibold">{stat.name}</dt>
+            <dd className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {isStatsLoading ? <span className="block h-9 w-16 animate-pulse rounded-lg bg-current/15" /> : stat.value}
             </dd>
           </div>
         ))}
@@ -152,11 +149,11 @@ export default function DashboardPage() {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={expenseData}>
-                  <CartesianGrid stroke="#dae6e5" vertical={false} />
-                  <XAxis dataKey="day" stroke="#587076" fontSize={13} tickLine={false} axisLine={false} />
-                  <YAxis stroke="#587076" fontSize={13} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
-                  <RechartsTooltip {...TOOLTIP} cursor={{ fill: '#f1f7f6' }} formatter={(value) => [formatMoney(value), "Spent"]} />
-                  <Bar isAnimationActive={false} dataKey="amount" fill="#0b7a7a" radius={[6, 6, 0, 0]} maxBarSize={56} />
+                  <CartesianGrid stroke="var(--color-line)" vertical={false} />
+                  <XAxis dataKey="day" stroke="var(--color-muted)" fontSize={13} tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--color-muted)" fontSize={13} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                  <RechartsTooltip {...TOOLTIP} cursor={{ fill: 'var(--color-mist)' }} formatter={(value) => [formatMoney(value), "Spent"]} />
+                  <Bar isAnimationActive={false} dataKey="amount" fill="var(--text-color-lagoon)" radius={[6, 6, 0, 0]} maxBarSize={56} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

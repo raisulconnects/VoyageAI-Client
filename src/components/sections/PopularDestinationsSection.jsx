@@ -40,7 +40,7 @@ export default function PopularDestinationsSection() {
   const { scrollY } = useScroll();
   const x = useTransform(scrollY, (y) => {
     if (!pinned || !section.current) return 0;
-    const start = section.current.offsetTop - 72;
+    const start = section.current.offsetTop;
     return -Math.min(distance, Math.max(0, y - start));
   });
 
@@ -48,14 +48,14 @@ export default function PopularDestinationsSection() {
   const revealCard = (e) => {
     if (!pinned || !e.target.matches(":focus-visible")) return;
     const card = e.target.closest("[data-card]");
-    window.scrollTo({ top: section.current.offsetTop - 72 + Math.min(distance, card.offsetLeft) });
+    window.scrollTo({ top: section.current.offsetTop + Math.min(distance, card.offsetLeft) });
   };
 
   if (hidden) return null;
 
   return (
-    <section ref={section} className="relative" style={pinned ? { height: `calc(100svh - 4.5rem + ${distance}px)` } : undefined}>
-      <div className={`flex flex-col py-20 ${pinned ? "sticky top-18 h-[calc(100svh-4.5rem)] overflow-clip lg:py-12" : ""}`}>
+    <section ref={section} className="relative" style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}>
+      <div className={`flex flex-col py-20 ${pinned ? "sticky top-0 h-svh overflow-clip lg:pb-10 lg:pt-28" : ""}`}>
         <div className="wrap mb-10 flex flex-wrap items-end justify-between gap-4">
           <h2 className="max-w-2xl text-4xl font-bold sm:text-5xl">Places worth the flight</h2>
           <Link href="/explore" className="btn btn-secondary">See all destinations</Link>

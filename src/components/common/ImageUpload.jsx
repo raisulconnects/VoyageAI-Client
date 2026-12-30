@@ -105,13 +105,13 @@ export default function ImageUpload({ value, onChange, label = "Cover Image" }) 
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="w-full h-48 rounded-xl border-2 border-dashed border-line hover:border-lagoon bg-mist flex flex-col items-center justify-center gap-3 transition-all hover:bg-mist disabled:opacity-50"
+          className="w-full h-48 rounded-xl border-2 border-dashed border-line hover:border-lagoon bg-mist dark:border-lagoon dark:bg-lagoon-tint/60 flex flex-col items-center justify-center gap-3 transition-all hover:bg-mist disabled:opacity-50"
         >
           {uploading ? (
             <div className="spinner" />
           ) : (
             <>
-              <HiOutlinePhotograph className="h-10 w-10 text-muted" />
+              <HiOutlinePhotograph className="h-10 w-10 text-muted dark:text-sun" />
               <div className="text-center">
                 <p className="text-sm font-medium text-muted">
                   Click to upload an image

@@ -116,7 +116,7 @@ export default function AboutPage() {
       </div>
 
       {/* Stats Section */}
-      <div className="rounded-3xl bg-sun p-12">
+      <div className="rounded-3xl bg-sun p-12 text-night">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-ink/20 text-center">
           {stats.map((stat, idx) => (
             <motion.div
@@ -126,8 +126,8 @@ export default function AboutPage() {
               transition={{ duration: 0.5, delay: 0.6 + idx * 0.1 }}
               className="pt-6 md:pt-0"
             >
-              <div className="text-4xl md:text-5xl font-bold text-ink mb-2">{stat.value}</div>
-              <div className="text-sm font-medium text-ink">{stat.label}</div>
+              <div className="text-4xl md:text-5xl font-bold mb-2">{stat.value}</div>
+              <div className="text-sm font-medium">{stat.label}</div>
             </motion.div>
           ))}
         </div>

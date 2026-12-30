@@ -2,16 +2,16 @@ export const CATEGORY_STYLES = {
   Cultural: "bg-coral text-white",
   Romantic: "bg-coral-tint text-coral-deep",
   Tropical: "bg-lagoon text-white",
-  Adventure: "bg-sun text-ink",
+  Adventure: "bg-sun text-night",
   Nature: "bg-lagoon-tint text-lagoon-deep",
-  Urban: "bg-white text-ink",
+  Urban: "bg-surface text-ink",
   Historical: "bg-sun-tint text-sun-deep",
 };
 
 export const STATUS_STYLES = {
-  Upcoming: "bg-sun text-ink",
+  Upcoming: "bg-sun text-night",
   Completed: "bg-lagoon text-white",
-  Planning: "bg-white text-ink ring-1 ring-line",
+  Planning: "bg-surface text-ink ring-1 ring-line",
 };
 
 export const unsplash = (id, width = 1600) =>

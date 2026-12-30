@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { HiOutlineUser, HiOutlineMail } from "react-icons/hi";
 import { useForm } from "react-hook-form";
 import Avatar from "@/components/common/Avatar";
+import { ThemeChoice } from "@/components/common/ThemeControls";
 import Input from "@/components/common/Input";
 import ImageUpload from "@/components/common/ImageUpload";
 import { toast } from "sonner";
@@ -54,6 +55,12 @@ export default function ProfilePage() {
         <h1 className="page-title">Your profile</h1>
         <p className="text-muted mt-1">Your name, photo and contact details.</p>
       </div>
+
+      <section className="card p-6 md:p-8">
+        <h2 className="text-xl font-bold">Appearance</h2>
+        <p className="mb-4 mt-1 text-muted">System follows your device. Your choice is remembered in this browser.</p>
+        <ThemeChoice />
+      </section>
 
       <div className="">
         

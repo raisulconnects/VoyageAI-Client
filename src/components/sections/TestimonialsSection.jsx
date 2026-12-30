@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
           <figure key={t.name} className={`flex flex-col justify-between gap-8 rounded-2xl p-7 ${tones[i % tones.length]}`}>
             <blockquote className="text-lg leading-relaxed">“{t.content}”</blockquote>
             <figcaption className="flex items-center gap-3">
-              <span className="flex size-11 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{t.avatar}</span>
+              <span className="flex size-11 items-center justify-center rounded-full bg-strong text-sm font-bold text-white">{t.avatar}</span>
               <span><span className="block font-bold">{t.name}</span><span className="text-soft">{t.role}</span></span>
             </figcaption>
           </figure>

@@ -38,7 +38,7 @@ export default function ExplorePage() {
 
   return (
     <>
-      <div className="bg-sun">
+      <div className="sunset -mt-22 pt-22 text-night">
         <div className="wrap py-14 sm:py-20">
           <h1 className="text-5xl font-extrabold sm:text-6xl">Pick your next place</h1>
           <label className="relative mt-8 block max-w-2xl">
@@ -48,7 +48,7 @@ export default function ExplorePage() {
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="h-16 w-full rounded-2xl bg-white pl-14 pr-5 text-lg font-semibold text-ink shadow-lift outline-none placeholder:text-muted focus:ring-3 focus:ring-lagoon"
+              className="h-16 w-full rounded-2xl bg-surface pl-14 pr-5 text-lg font-semibold text-ink shadow-lift outline-none placeholder:text-muted focus:ring-3 focus:ring-lagoon"
               placeholder="Search a city, country or landmark"
             />
           </label>
@@ -63,7 +63,7 @@ export default function ExplorePage() {
               onClick={() => setCategory(cat)}
               aria-pressed={category === cat}
               className={`min-h-11 whitespace-nowrap rounded-full px-5 font-semibold transition-colors ${
-                category === cat ? "bg-ink text-white" : "bg-mist text-ink hover:bg-lagoon-tint"
+                category === cat ? "bg-strong text-white" : "bg-mist text-ink hover:bg-lagoon-tint"
               }`}
             >
               {cat}
